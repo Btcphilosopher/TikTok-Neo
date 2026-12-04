@@ -1,0 +1,6 @@
+{
+  "name": "TikTok Neo",
+  "description": "Chinese Futurist short-form 4K video platform with AI discovery, multi-track creation studio, live streaming, and creator economy analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

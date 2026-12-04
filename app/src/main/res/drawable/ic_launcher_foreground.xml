@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Neon Magenta offset echo -->
+    <path
+        android:fillColor="#FF2A7A"
+        android:pathData="M56,28 L64,28 C64,37 70,43 79,44 L79,52 C73,52 68,50 64,46.5 L64,65.5 C64,74.6 56.6,82 47.5,82 C38.4,82 31,74.6 31,65.5 C31,56.4 38.4,49 47.5,49 C49,49 50.4,49.2 51.8,49.6 L51.8,57.8 C50.5,57.2 49,56.9 47.5,56.9 C42.8,56.9 39,60.7 39,65.4 C39,70.1 42.8,73.9 47.5,73.9 C52.2,73.9 56,70.1 56,65.4 Z" />
+    <!-- Electric Cyan offset echo -->
+    <path
+        android:fillColor="#00F0FF"
+        android:pathData="M52,25 L60,25 C60,34 66,40 75,41 L75,49 C69,49 64,47 60,43.5 L60,62.5 C60,71.6 52.6,79 43.5,79 C34.4,79 27,71.6 27,62.5 C27,53.4 34.4,46 43.5,46 C45,46 46.4,46.2 47.8,46.6 L47.8,54.8 C46.5,54.2 45,53.9 43.5,53.9 C38.8,53.9 35,57.7 35,62.4 C35,67.1 38.8,70.9 43.5,70.9 C48.2,70.9 52,67.1 52,62.4 Z" />
+    <!-- Frost White core glyph -->
+    <path
+        android:fillColor="#F4F7FF"
+        android:pathData="M54,26.5 L62,26.5 C62,35.5 68,41.5 77,42.5 L77,50.5 C71,50.5 66,48.5 62,45 L62,64 C62,73.1 54.6,80.5 45.5,80.5 C36.4,80.5 29,73.1 29,64 C29,54.9 36.4,47.5 45.5,47.5 C47,47.5 48.4,47.7 49.8,48.1 L49.8,56.3 C48.5,55.7 47,55.4 45.5,55.4 C40.8,55.4 37,59.2 37,63.9 C37,68.6 40.8,72.4 45.5,72.4 C50.2,72.4 54,68.6 54,63.9 Z" />
+    <!-- Imperial Gold architectural diamond spark -->
+    <path
+        android:fillColor="#FFB84D"
+        android:pathData="M75,26 L78,31 L83,34 L78,37 L75,42 L72,37 L67,34 L72,31 Z" />
+</vector>

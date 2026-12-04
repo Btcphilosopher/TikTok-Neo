@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, settings, and Creator Economy wallet/telemetry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "handle": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "totalLikes": { "type": "integer" },
+        "neoCoins": { "type": "integer" },
+        "estimatedRevenueUsd": { "type": "number" },
+        "subscriptionEnabled": { "type": "boolean" },
+        "subscriptionPriceUsd": { "type": "number" },
+        "sponsoredBrand": { "type": "string" },
+        "preferredQuality": {
+          "type": "string",
+          "enum": ["AUTO_4K", "2160P", "1080P", "720P"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "handle",
+        "displayName",
+        "bio",
+        "verified",
+        "followersCount",
+        "followingCount",
+        "totalLikes",
+        "neoCoins",
+        "estimatedRevenueUsd",
+        "subscriptionEnabled",
+        "subscriptionPriceUsd",
+        "preferredQuality",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "4K short-form video item with metadata, adaptive encoding specs, and engagement counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "creatorHandle": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorVerified": { "type": "boolean" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "category": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "audioTitle": { "type": "string" },
+        "subtitleText": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "colorGrade": { "type": "string" },
+        "speedRamp": { "type": "string" },
+        "transitionEffect": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "qualityLabel": { "type": "string", "enum": ["2160P 4K", "1080P FHD", "720P HD"] },
+        "codec": { "type": "string", "enum": ["H.265", "H.264", "AV1"] },
+        "fps": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "bookmarksCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "creatorHandle",
+        "creatorName",
+        "creatorVerified",
+        "title",
+        "caption",
+        "category",
+        "hashtags",
+        "audioTitle",
+        "videoUrl",
+        "visibility",
+        "qualityLabel",
+        "codec",
+        "fps",
+        "durationSec",
+        "likesCount",
+        "commentsCount",
+        "bookmarksCount",
+        "sharesCount",
+        "viewsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment on a short-form video post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "videoVisibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorHandle", "authorName", "text", "videoVisibility", "likesCount", "createdAt"]
+    },
+    "LiveStreamRoom": {
+      "title": "LiveStreamRoom",
+      "description": "Live broadcast room metadata, viewer count, gifts, and moderator settings.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostHandle": { "type": "string" },
+        "hostName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "streamUrl": { "type": "string" },
+        "viewerCount": { "type": "integer" },
+        "giftsTotalCoins": { "type": "integer" },
+        "slowMode": { "type": "boolean" },
+        "pinnedNotice": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostId",
+        "hostHandle",
+        "hostName",
+        "title",
+        "category",
+        "status",
+        "streamUrl",
+        "viewerCount",
+        "giftsTotalCoins",
+        "slowMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveChatMessage": {
+      "title": "LiveChatMessage",
+      "description": "Real-time live chat or virtual gift message in a live room.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderHandle": { "type": "string" },
+        "message": { "type": "string" },
+        "giftName": { "type": "string" },
+        "giftCoins": { "type": "integer" },
+        "streamStatus": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderHandle", "message", "giftCoins", "streamStatus", "createdAt"]
+    },
+    "UserVideoInteraction": {
+      "title": "UserVideoInteraction",
+      "description": "Per-user like and bookmark state for a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "liked": { "type": "boolean" },
+        "bookmarked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "liked", "bookmarked", "updatedAt"]
+    },
+    "UserFollow": {
+      "title": "UserFollow",
+      "description": "Followed creator entry owned by a user.",
+      "type": "object",
+      "properties": {
+        "creatorHandle": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorHandle", "creatorName", "createdAt"]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Saved multi-track creation studio draft with AI edits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "videoUri": { "type": "string" },
+        "trimStartPct": { "type": "number" },
+        "trimEndPct": { "type": "number" },
+        "speedPreset": { "type": "string" },
+        "colorGrade": { "type": "string" },
+        "transitionEffect": { "type": "string" },
+        "audioTrack": { "type": "string" },
+        "subtitleText": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "aiSuggestions": { "type": "string" },
+        "portraitEnhance": { "type": "boolean" },
+        "audioEnhance": { "type": "boolean" },
+        "bgRemoval": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "videoUri",
+        "trimStartPct",
+        "trimEndPct",
+        "speedPreset",
+        "colorGrade",
+        "transitionEffect",
+        "audioTrack",
+        "portraitEnhance",
+        "audioEnhance",
+        "bgRemoval",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InboxItem": {
+      "title": "InboxItem",
+      "description": "Direct messages, creator mentions, and activity notifications for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["DM", "NOTIFICATION", "COMMENT", "MENTION", "LIVE"] },
+        "senderHandle": { "type": "string" },
+        "senderName": { "type": "string" },
+        "message": { "type": "string" },
+        "unread": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "senderHandle", "senderName", "message", "unread", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user creator profile and economy dashboard state."
+    },
+    "/users/{userId}/interactions/{videoId}": {
+      "schema": { "$ref": "#/entities/UserVideoInteraction" },
+      "description": "Per-user likes and bookmarks."
+    },
+    "/users/{userId}/follows/{creatorId}": {
+      "schema": { "$ref": "#/entities/UserFollow" },
+      "description": "Per-user followed creators."
+    },
+    "/users/{userId}/studioProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "Per-user video creation studio projects."
+    },
+    "/users/{userId}/inboxItems/{itemId}": {
+      "schema": { "$ref": "#/entities/InboxItem" },
+      "description": "Per-user inbox notifications and direct messages."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoPost" },
+      "description": "Public and user-owned 4K short-form video feed items."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments belonging to a video post."
+    },
+    "/liveStreams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStreamRoom" },
+      "description": "Active and ended live stream rooms."
+    },
+    "/liveStreams/{streamId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/LiveChatMessage" },
+      "description": "Live chat and virtual gift events inside a stream room."
+    }
+  }
+}
